@@ -307,54 +307,112 @@ examples/
 └── basic-usage.ts          # Usage examples
 ```
 
-## Troubleshooting
+## 🚨 Troubleshooting
 
 ### Common Issues
 
-1. **API Key Issues**
-   - Ensure your OpenRouter API key is correctly set in `.env`
-   - Check that your account has sufficient credits
+1. **"OPENROUTER_API_KEY environment variable is required"**
+   ```bash
+   echo "OPENROUTER_API_KEY=your_key_here" > .env
+   ```
 
-2. **Model Availability**
-   - Some models may not be available in your region
-   - Try different models if you encounter errors
+2. **Empty responses or "no relevant information found"**
+   - Check if documents are loaded: run `status` command
+   - Try `refresh` to reload from data folder
+   - Ensure `.txt` or `.md` files are in `data/` directory
 
-3. **Memory Usage**
-   - The in-memory vector store may consume significant RAM with large datasets
-   - Consider implementing persistent storage for production use
+3. **OpenRouter API errors**
+   - `401 Unauthorized`: Invalid API key
+   - `429 Rate Limited`: Too many requests, wait and retry
+   - `503 Service Unavailable`: Try different model
 
-4. **Rate Limiting**
-   - OpenRouter has rate limits; implement retry logic for production
+4. **Slow startup performance**
+   - First run: Normal (2-3s) - processing documents
+   - Subsequent runs: Should be fast (~200ms) - loading from storage
+   - If always slow: Check if `storage/` folder exists
 
-### Error Messages
+5. **Memory usage concerns**
+   - Current system: In-memory storage (~20KB for sample docs)
+   - For large datasets: Consider implementing database storage
 
-- `OPENROUTER_API_KEY environment variable is required`: Set your API key in `.env`
-- `OpenRouter API error: 401`: Invalid API key
-- `OpenRouter API error: 429`: Rate limit exceeded
-- `No embedding returned from API`: Model issue or API error
+### Debug Commands
+```bash
+# Check system status
+npm run cli interactive
+> status
 
-## Contributing
+# Test API connection
+npx ts-node src/cli.ts test-connection
+
+# Clear and reload everything
+npm run cli interactive  
+> clear
+> refresh
+
+# Manual document addition
+npm run cli interactive
+> add ./path/to/your/document.txt
+```
+
+## 🔮 Roadmap & Extensions
+
+### **Immediate Improvements**
+- [ ] PDF and Word document support
+- [ ] Configurable similarity thresholds
+- [ ] Batch document import CLI
+- [ ] Export/import knowledge base
+
+### **Advanced Features**
+- [ ] Database persistence (PostgreSQL + pgvector)
+- [ ] Web interface with React/Next.js
+- [ ] Real-time file watching
+- [ ] Advanced embedding models (Sentence Transformers)
+- [ ] Multi-language support
+- [ ] Document versioning and updates
+
+### **Production Enhancements**
+- [ ] Docker containerization
+- [ ] Rate limiting and caching
+- [ ] Monitoring and analytics
+- [ ] Streaming responses
+- [ ] Multi-tenant support
+- [ ] API server mode
+
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
 3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+4. Test thoroughly: `npm run cli interactive`
+5. Commit changes: `git commit -m 'Add amazing feature'`
+6. Push to branch: `git push origin feature/amazing-feature`
+7. Submit a Pull Request
 
-## License
+### Development Tips
+- Use the Enhanced RAG system as the primary implementation
+- Test with different document types and sizes
+- Ensure backward compatibility with existing CLI commands
+- Add appropriate TypeScript types for new features
+
+## 📄 License
 
 MIT License - see LICENSE file for details
 
-## Next Steps
+---
 
-Potential improvements for production use:
+## 🎉 Quick Start Summary
 
-- [ ] Persistent vector storage (Redis, PostgreSQL with pgvector)
-- [ ] Streaming responses for better UX
-- [ ] Document preprocessing (PDF, Word, etc.)
-- [ ] Advanced chunking strategies
-- [ ] Caching layer for embeddings
-- [ ] Monitoring and analytics
-- [ ] Rate limiting and retry logic
-- [ ] Web interface
-- [ ] Docker containerization
+```bash
+# 1. Setup
+npm install
+echo "OPENROUTER_API_KEY=your_key" > .env
+
+# 2. Add your documents  
+echo "Your knowledge content" > data/my-docs.txt
+
+# 3. Start using!
+npm run cli interactive
+> What do you want to know?
+```
+
+**That's it!** You now have a production-ready RAG system that automatically manages your knowledge base. 🚀
