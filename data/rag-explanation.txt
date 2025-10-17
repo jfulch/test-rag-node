@@ -1,0 +1,17 @@
+Retrieval-Augmented Generation (RAG) is a cutting-edge AI technique that combines the power of large language models with external knowledge retrieval systems. RAG addresses one of the key limitations of language models: their reliance on training data that may be outdated or incomplete.
+
+How RAG Works:
+1. Knowledge Base Creation: Documents are processed, chunked, and converted into vector embeddings
+2. Retrieval Phase: When a query is received, relevant documents are retrieved using similarity search
+3. Generation Phase: The retrieved context is provided to a language model to generate accurate responses
+
+Benefits of RAG:
+- Access to up-to-date information beyond training data
+- Reduced hallucination in AI responses
+- Ability to cite sources for answers
+- Cost-effective compared to fine-tuning large models
+- Dynamic knowledge updates without retraining
+
+RAG systems typically use vector databases to store document embeddings and perform similarity searches. Popular embedding models include OpenAI's text-embedding models and sentence transformers. The retrieved context helps language models provide more accurate, relevant, and verifiable responses.
+
+Applications of RAG include chatbots, question-answering systems, document analysis, and knowledge management platforms.

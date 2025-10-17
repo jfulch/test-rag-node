@@ -1,0 +1,17 @@
+TypeScript is a programming language developed by Microsoft that builds on JavaScript by adding static type definitions. TypeScript code compiles to clean, readable JavaScript that runs anywhere JavaScript runs: in browsers, on Node.js, and in any other JavaScript engine.
+
+Benefits of TypeScript:
+- Static typing catches errors at compile time
+- Enhanced IDE support with autocomplete and refactoring
+- Better code documentation through type annotations
+- Easier maintenance of large codebases
+- Compatibility with existing JavaScript code
+
+TypeScript supports modern JavaScript features and adds powerful type system features:
+- Interface definitions for object shapes
+- Generic types for reusable components
+- Union and intersection types
+- Advanced type inference
+- Decorators for metadata programming
+
+The TypeScript compiler (tsc) transforms TypeScript code into JavaScript, allowing it to run in any environment that supports JavaScript. This makes TypeScript a great choice for both frontend and backend development.

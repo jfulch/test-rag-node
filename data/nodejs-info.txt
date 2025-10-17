@@ -1,0 +1,12 @@
+Node.js is a powerful JavaScript runtime environment that allows developers to build scalable server-side applications. Built on Chrome's V8 JavaScript engine, Node.js brings JavaScript to the server, enabling full-stack development with a single programming language.
+
+Key Features of Node.js:
+- Event-driven architecture
+- Non-blocking I/O operations
+- Large ecosystem of packages (npm)
+- Cross-platform compatibility
+- High performance for I/O-intensive applications
+
+Node.js uses an event loop to handle asynchronous operations efficiently. This makes it particularly well-suited for applications that need to handle many concurrent connections, such as web servers, APIs, and real-time applications.
+
+The Node.js ecosystem includes thousands of open-source packages available through npm (Node Package Manager), making it easy to find and integrate third-party libraries into your applications.
