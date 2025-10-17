@@ -261,44 +261,50 @@ npm run cli interactive
 # Ask: "How do I authenticate with the API?"
 ```
 
-## Available Models
+## 🤖 Supported Models
 
-The system supports various models through OpenRouter:
+The system uses OpenRouter for AI completions:
 
-### Embedding Models
-- `text-embedding-3-small` (recommended)
-- `text-embedding-3-large`
-- `text-embedding-ada-002`
+### **Chat Models** (Recommended)
+- `anthropic/claude-3-haiku` ⭐ (Default - fast & cost-effective)
+- `anthropic/claude-3-sonnet` (Better quality, slower)
+- `openai/gpt-3.5-turbo` (Alternative option)
+- `openai/gpt-4` (Highest quality, most expensive)
 
-### Chat Models
-- `anthropic/claude-3-haiku` (recommended for cost)
-- `anthropic/claude-3-sonnet`
-- `openai/gpt-3.5-turbo`
-- `openai/gpt-4`
-- And many more available through OpenRouter
+### **Embedding Strategy**
+- 🚀 **Local TF-IDF embeddings** (no API costs!)
+- ⚡ **Fast processing** and retrieval
+- 🎯 **Effective semantic matching** for most use cases
+- 💰 **Zero embedding costs** vs external APIs
 
-## Development
+## 🛠️ Development
 
-### Scripts
-
-- `npm run build`: Compile TypeScript to JavaScript
-- `npm run dev`: Run with ts-node for development
-- `npm start`: Run the compiled JavaScript
-- `npm test`: Run tests (when implemented)
-- `npm run clean`: Remove build artifacts
+### Available Scripts
+```bash
+npm run build        # Compile TypeScript → dist/
+npm run cli          # Run CLI with ts-node (development)  
+npm start           # Run compiled JavaScript (production)
+npm run clean       # Remove dist/ folder
+npm test            # Run tests (when implemented)
+```
 
 ### Project Structure
-
 ```
 src/
-  ├── cli.ts              # Command-line interface
-  ├── config.ts           # Configuration management
-  ├── index.ts            # Main entry point
-  ├── openrouter-client.ts # OpenRouter API client
-  ├── rag-system.ts       # Main RAG system
-  └── vector-store.ts     # Vector storage and similarity search
+├── enhanced-rag-system.ts   # 🌟 Main RAG implementation
+├── simple-rag-system.ts     # Basic keyword-based RAG
+├── llama-rag-system.ts      # LlamaIndex integration
+├── cli.ts                   # Interactive & command interface
+├── config.ts                # Environment configuration
+├── openrouter-client.ts     # API client
+└── vector-store.ts          # Legacy vector storage
+
+test/
+├── compare-rag-systems.ts   # Performance comparisons
+└── basic-test.ts           # Simple functionality tests
+
 examples/
-  └── basic-usage.ts      # Example usage
+└── basic-usage.ts          # Usage examples
 ```
 
 ## Troubleshooting
